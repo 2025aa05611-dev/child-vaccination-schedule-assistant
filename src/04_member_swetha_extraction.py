@@ -28,10 +28,28 @@ class ExtractionMixin:
 
     def _extract(self, text: str) -> dict[str, Any]:
         result: dict[str, Any] = {}
-        name = re.search(r"(?:child(?:'s)? name is|child is|name is)\s+([A-Za-z][A-Za-z -]*)", text, re.I)
+        text = text.replace("’", "'")
+        birth = re.search(r"\b(?:born|date of birth|birth(?:day)?|dob)\s*(?:on|is|:)?\s*(\d{4}-\d\d-\d\d|\d\d[-/]\d\d[-/]\d{4})", text, re.I)
+        name_context = text
+        if birth:
+            # Remove the birth-date clause so "was born" cannot become part of a name.
+            before_birth = re.sub(r"\s+(?:and\s+)?(?:was|is|and)\s*$", "", text[:birth.start()], flags=re.I)
+            name_context = before_birth + ", " + text[birth.end():]
+
+        word = r"[^\W\d_]+(?:[-'][^\W\d_]+)*"
+        name = re.search(
+            rf"\b(?:(?:child|daughter|son|baby)(?:'s)?\s+name(?:\s+is)?|"
+            rf"(?:child|daughter|son|baby)\s+(?:is(?:\s+(?:named|called))?|named|called)|"
+            rf"name\s+is|name(?=\s*:))\s*:?\s+({word}(?:\s+(?!and\b){word})*)",
+            name_context, re.I,
+        )
         if name:
-            result["child_name"] = name.group(1).strip().rstrip(".,")
-        birth = re.search(r"(?:born|birth(?:day)?|dob)\s*(?:is|:)?\s*(\d{4}-\d\d-\d\d|\d\d[-/]\d\d[-/]\d{4})", text, re.I)
+            result["child_name"] = name.group(1)
+        elif birth:
+            # Also accept a single given name introducing a birth date, e.g. "Dolly was born on ...".
+            candidate = before_birth.strip(" ,")
+            if re.fullmatch(word, candidate) and candidate.lower() not in {"i", "she", "he", "it", "baby", "child"}:
+                result["child_name"] = candidate
         if birth:
             result["birth_date"] = self._parse_date(birth.group(1))
             result["birth_raw"] = birth.group(1)

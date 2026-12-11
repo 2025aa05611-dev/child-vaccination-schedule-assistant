@@ -3,7 +3,9 @@
 import unittest
 from datetime import date
 
-from src.vaccine_assistant import VaccineAssistant
+from importlib import import_module
+
+VaccineAssistant = import_module("src.05_vaccine_assistant_combined").VaccineAssistant
 
 
 class HemalathaDialogueTests(unittest.TestCase):

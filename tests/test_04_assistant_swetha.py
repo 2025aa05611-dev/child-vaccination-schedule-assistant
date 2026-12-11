@@ -3,7 +3,9 @@
 import unittest
 from datetime import date
 
-from src.vaccine_assistant import VaccineAssistant
+from importlib import import_module
+
+VaccineAssistant = import_module("src.05_vaccine_assistant_combined").VaccineAssistant
 
 
 class SwethaExtractionTests(unittest.TestCase):
@@ -11,10 +13,20 @@ class SwethaExtractionTests(unittest.TestCase):
         self.bot = VaccineAssistant()
 
     def test_child_name_and_birth_date_are_extracted(self):
-        answer = self.bot.reply("My child is Asha, born 2025-01-01")
-        self.assertEqual(self.bot.session.child_name, "Asha")
-        self.assertEqual(self.bot.session.birth_date, date(2025, 1, 1))
-        self.assertNotEqual(answer, "")
+        for message, name, birth in [
+            ("My child is Asha, born 2025-01-01", "Asha", date(2025, 1, 1)),
+            ("child name dolly born 2026-03-01", "dolly", date(2026, 3, 1)),
+            ("Dolly was born on 2026-03-01", "Dolly", date(2026, 3, 1)),
+            ("My daughter is named Dolly, DOB: 2026-03-01", "Dolly", date(2026, 3, 1)),
+            ("Name: Dolly, date of birth: 01/03/2026", "Dolly", date(2026, 3, 1)),
+            ("She was born on 2026-03-01", None, date(2026, 3, 1)),
+        ]:
+            with self.subTest(message=message):
+                bot = VaccineAssistant()
+                answer = bot.reply(message)
+                self.assertEqual(bot.session.child_name, name)
+                self.assertEqual(bot.session.birth_date, birth)
+                self.assertNotEqual(answer, "")
 
     def test_bad_birth_date_is_rejected(self):
         answer = self.bot.reply("born 2025-99-99")

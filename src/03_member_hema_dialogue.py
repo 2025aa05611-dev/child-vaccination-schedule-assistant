@@ -1,13 +1,12 @@
 """Member 3 - Nersu Hemalatha: dialogue validation and confirmation."""
 
+from importlib import import_module
 from datetime import date
 import re
 from typing import Any
 
-try:
-    from src.mock_service import MockServiceError
-except ModuleNotFoundError:
-    from mock_service import MockServiceError
+prefix = f"{__package__}." if __package__ else ""
+MockServiceError = import_module(prefix + "03_mock_service_hema").MockServiceError
 
 
 class DialogueMixin:

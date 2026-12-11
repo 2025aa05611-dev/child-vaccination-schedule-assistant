@@ -3,19 +3,18 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from importlib import import_module
 from datetime import date, datetime
 import json
 from pathlib import Path
 import re
 from typing import Any
 
-try:
-    from src.mock_service import MockHistoryService
-except ModuleNotFoundError:
-    from mock_service import MockHistoryService
+prefix = f"{__package__}." if __package__ else ""
+MockHistoryService = import_module(prefix + "03_mock_service_hema").MockHistoryService
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEDULE_PATH = ROOT / "data" / "sample_schedule.json"
+SCHEDULE_PATH = ROOT / "data" / "02_sample_schedule_tejaswi.json"
 
 
 @dataclass
