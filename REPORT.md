@@ -11,7 +11,7 @@
 
 **Repository** [child-vaccination-schedule-assistant](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant)  
 **GitHub history** [Commits on main](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commits/main/)  
-**Microsoft Stream recording** [Add the working faculty-accessible link]  
+**Microsoft Stream recording** [Watch the Group 148 demonstration](https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05611_wilp_bits-pilani_ac_in/IQA5kXW8Amb_Ro5I3oRHrJLZAY6l-h16W8JkkXZoQ-K0lsw?e=RTBa71)  
 **Execution evidence** Five notebook scenarios and one test run are reproduced in Figures 3–8.
 
 ## Abstract
@@ -150,10 +150,10 @@ The parser recognizes a limited set of English phrases. The schedule and interva
 
 | Member | Component and source | Implementation challenge and solution | Commit evidence | Video time |
 |---|---|---|---|---|
-| Pudur Swetha · 2025AA05814 | Extraction and session state, `04_member_swetha_extraction.py` | Store the focused dose so a later correction can refer to “it”. | [0890121](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/08901215128a1e6e3095a0ae77a44437844e6801) | [mm:ss–mm:ss] |
-| Chakka Sri Tejaswi · 2025AA05998 | Schedule and integration, `02_member_tejaswi_schedule.py` | Recalculate eligibility using both the birth date and the interval from the preceding dose. | [356b4cd](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/356b4cd2b2f77a24eb49f3306790a98c337b5c8e) and [5de59b2](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/5de59b2294951dfe87049df73db388caf8e3fe57) | [mm:ss–mm:ss] |
-| Nersu Hemalatha · 2025AA05550 | Dialogue and mock writes, `03_member_hema_dialogue.py` | Keep the pending change when the mock write fails so the parent can retry. | [e55c8b4](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/e55c8b42c8967bec5e803aa44458b25eeb750ed1) | [mm:ss–mm:ss] |
-| Venna Veda Rishika · 2025AA05611 | Public API and notebook, `01_member_veda_api.py` | Expose confirmed history through summary() so the notebook can show the effect of a write. | [d547692](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/d5476922fd71acf8c8263448202b3300afc6b74f) | [mm:ss–mm:ss] |
+| Pudur Swetha · 2025AA05814 | Extraction and session state, `04_member_swetha_extraction.py` | Store the focused dose so a later correction can refer to “it”. | [0890121](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/08901215128a1e6e3095a0ae77a44437844e6801) | 11:05–14:20 |
+| Chakka Sri Tejaswi · 2025AA05998 | Schedule and integration, `02_member_tejaswi_schedule.py` | Recalculate eligibility using both the birth date and the interval from the preceding dose. | [356b4cd](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/356b4cd2b2f77a24eb49f3306790a98c337b5c8e) and [5de59b2](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/5de59b2294951dfe87049df73db388caf8e3fe57) | 03:00–06:35 |
+| Nersu Hemalatha · 2025AA05550 | Dialogue and mock writes, `03_member_hema_dialogue.py` | Keep the pending change when the mock write fails so the parent can retry. | [e55c8b4](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/e55c8b42c8967bec5e803aa44458b25eeb750ed1) | 06:36–11:04 |
+| Venna Veda Rishika · 2025AA05611 | Public API and notebook, `01_member_veda_api.py` | Expose confirmed history through summary() so the notebook can show the effect of a write. | [d547692](https://github.com/2025aa05611-dev/child-vaccination-schedule-assistant/commit/d5476922fd71acf8c8263448202b3300afc6b74f) | 00:00–03:00 |
 
 ## 9. References and AI assistance
 
