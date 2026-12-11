@@ -1,2 +1,4 @@
 # Optional browser interface. The assistant core uses the standard library.
 streamlit==1.59.0
+# Compatible with the HTTP compression middleware in Streamlit 1.59.0.
+starlette==1.7.0
